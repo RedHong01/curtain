@@ -51,6 +51,7 @@ crashlytics-build.properties
 # Local build output is reproducible and should not be synchronized through Git.
 # Keep release binaries in GitHub Releases or an external artifact store instead.
 [Bb]uilds/
+[Ww]ebGL/
 *.xcodeproj/
 *.xcworkspace/
 *.ipa

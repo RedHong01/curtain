@@ -11,6 +11,7 @@
 *.asmdef text eol=lf
 *.asmref text eol=lf
 *.json text eol=lf
+*.inputactions text eol=lf
 *.md text eol=lf
 *.txt text eol=lf
 *.yml text eol=lf
