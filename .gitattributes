@@ -1,4 +1,6 @@
 * text=auto
+.gitattributes text eol=lf
+.gitignore text eol=lf
 
 # Enforce LF for source and Unity YAML assets
 *.cs text eol=lf
