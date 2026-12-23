@@ -29,13 +29,29 @@ namespace DuoCurtain.Editor
             SetWebGL("emscriptenArgs", "-Oz");
             PlayerSettings.SetManagedStrippingLevel(BuildTargetGroup.WebGL, ManagedStrippingLevel.High);
 
-            var shaders = (GraphicsSettings.alwaysIncludedShaders ?? Array.Empty<Shader>()).Where(shader => shader != null).ToList();
+            var graphicsSettingsAsset = AssetDatabase.LoadAllAssetsAtPath("ProjectSettings/GraphicsSettings.asset").FirstOrDefault();
+            if (graphicsSettingsAsset == null)
+                throw new InvalidOperationException("Could not load ProjectSettings/GraphicsSettings.asset.");
+            var graphicsSettings = new SerializedObject(graphicsSettingsAsset);
+            var alwaysIncludedShaders = graphicsSettings.FindProperty("m_AlwaysIncludedShaders");
+            if (alwaysIncludedShaders == null || !alwaysIncludedShaders.isArray)
+                throw new InvalidOperationException("GraphicsSettings.asset has no m_AlwaysIncludedShaders array.");
+
+            var shaders = new List<Shader>();
+            for (var i = 0; i < alwaysIncludedShaders.arraySize; i++)
+            {
+                var shader = alwaysIncludedShaders.GetArrayElementAtIndex(i).objectReferenceValue as Shader;
+                if (shader != null) shaders.Add(shader);
+            }
             foreach (var shaderName in new[] { "Universal Render Pipeline/Lit", "Universal Render Pipeline/Unlit" })
             {
                 var shader = Shader.Find(shaderName);
                 if (shader != null && !shaders.Contains(shader)) shaders.Add(shader);
             }
-            GraphicsSettings.alwaysIncludedShaders = shaders.ToArray();
+            alwaysIncludedShaders.arraySize = shaders.Count;
+            for (var i = 0; i < shaders.Count; i++)
+                alwaysIncludedShaders.GetArrayElementAtIndex(i).objectReferenceValue = shaders[i];
+            graphicsSettings.ApplyModifiedPropertiesWithoutUndo();
             AssetDatabase.SaveAssets();
             Debug.Log("Duo Curtain WebGL release profile applied: Disabled compression, hashed names, data caching, wasm2023, 256 MB initial / 2048 MB max, threads off, stripping high, -Oz.");
         }
