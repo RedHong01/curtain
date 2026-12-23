@@ -101,6 +101,9 @@ System Volume Information/
 *.swo
 *.bak
 *.orig
+# Unity packages keep docs and samples in folders ending in "~"; *~ must not hide them.
+!Documentation~/
+!Samples~/
 
 # New Visual Studio solution format
 *.slnx
@@ -108,3 +111,18 @@ System Volume Information/
 # Build staging is covered by [Bb]uilds/ above. Keep this explicit rule for
 # case-sensitive filesystems and older checkouts.
 [Bb]uilds/.BuildStaging/
+
+# Renamed copies of the Unity cache, such as "Library 2".
+/[Ll]ibrary*/
+
+# Local output from AI tools (mockups, PDFs); not part of the game.
+/generated_images/
+/output/
+
+# com.unity.test-framework.performance writes these for every build and deletes
+# them afterwards. Numbered copies are leftovers too.
+/Assets/Resources/PerformanceTestRun*.json
+/Assets/Resources/PerformanceTestRun*.json.meta
+
+# Numbered duplicates of ShaderGraphSettings.asset.
+/ProjectSettings/ShaderGraphSettings [0-9]*.asset
