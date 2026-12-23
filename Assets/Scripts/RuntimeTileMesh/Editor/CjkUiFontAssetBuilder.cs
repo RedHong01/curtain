@@ -2,10 +2,10 @@
 using System;
 using System.IO;
 using System.Text.RegularExpressions;
-using DuoCurtain.Editor;
 using TMPro;
 using UnityEditor;
 using UnityEngine;
+using UnityEngine.TextCore;
 using UnityEngine.TextCore.LowLevel;
 
 namespace DuoCurtain.RuntimeTileMesh.Editor
@@ -13,7 +13,10 @@ namespace DuoCurtain.RuntimeTileMesh.Editor
     [InitializeOnLoad]
     public static class CjkUiFontAssetBuilder
     {
-        public const string SourceFontPath = "Assets/Fusion/Resources/Fonts/Hiragino Sans GB.ttc";
+        // Noto Sans CJK SC Regular 1.004 (SIL OFL 1.1, github.com/notofonts/noto-cjk), subset to ASCII, Latin-1 and
+        // GB2312. This file ships in every build and in the public repository, so never replace it with a font copied
+        // from macOS or Windows (Hiragino, PingFang, YaHei...): their licenses do not allow redistribution.
+        public const string SourceFontPath = "Assets/Fusion/Resources/Fonts/NotoSansCJKsc-Regular-Subset.otf";
         public const string FontAssetPath = "Assets/Fusion/Resources/Fonts/Cjk UI SDF.asset";
 
         private const string DefaultCharacterSet =
@@ -106,6 +109,7 @@ namespace DuoCurtain.RuntimeTileMesh.Editor
             fontAsset.name = "Cjk UI SDF";
             fontAsset.atlasPopulationMode = AtlasPopulationMode.Dynamic;
             ConfigureForPlayerBuild(fontAsset);
+            ApplyUiLineMetrics(fontAsset);
             PrimeCharacters(fontAsset);
 
             if (!BayonFontAssetBuilder.IsFontAssetUsable(fontAsset))
@@ -115,6 +119,17 @@ namespace DuoCurtain.RuntimeTileMesh.Editor
             }
 
             return fontAsset;
+        }
+
+        // The UI was laid out for a 0.88 / -0.12 em line box. Noto's default box is almost 1.5 em tall, which overflows
+        // the fixed-height shop labels and lifts the bottom-aligned HUD text.
+        private static void ApplyUiLineMetrics(TMP_FontAsset fontAsset)
+        {
+            FaceInfo face = fontAsset.faceInfo;
+            face.ascentLine = face.pointSize * 0.88f;
+            face.descentLine = face.pointSize * -0.12f;
+            face.lineHeight = face.pointSize * 1.5f;
+            fontAsset.faceInfo = face;
         }
 
         private static bool TryRepairFontAsset(TMP_FontAsset fontAsset)
@@ -182,28 +197,10 @@ namespace DuoCurtain.RuntimeTileMesh.Editor
                 return AssetDatabase.LoadAssetAtPath<Font>(SourceFontPath) != null;
             }
 
-            string systemFontPath = FindSystemCjkFontPath();
-            if (string.IsNullOrWhiteSpace(systemFontPath))
-            {
-                Debug.LogError(
-                    "[CjkUiFontAssetBuilder] No CJK system font found. " +
-                    "Place a CJK font at " + SourceFontPath + " or install one in the system font library.");
-                return false;
-            }
-
-            string fontsFolder = Path.GetDirectoryName(projectAbsolutePath);
-            if (!Directory.Exists(fontsFolder))
-                Directory.CreateDirectory(fontsFolder);
-
-            File.Copy(systemFontPath, projectAbsolutePath, overwrite: true);
-            AssetDatabase.ImportAsset(SourceFontPath, ImportAssetOptions.ForceUpdate);
-            Debug.Log("[CjkUiFontAssetBuilder] Imported CJK font from system library: " + systemFontPath);
-            return AssetDatabase.LoadAssetAtPath<Font>(SourceFontPath) != null;
-        }
-
-        private static string FindSystemCjkFontPath()
-        {
-            return CrossPlatformEditorUtility.FindSystemCjkFontPath();
+            Debug.LogError(
+                "[CjkUiFontAssetBuilder] CJK source font is missing at " + SourceFontPath + ". " +
+                "Restore it from Git; do not substitute a system font.");
+            return false;
         }
 
         private static string preservedFontAssetGuid;

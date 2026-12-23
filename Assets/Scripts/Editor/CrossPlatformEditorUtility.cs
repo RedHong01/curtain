@@ -162,63 +162,6 @@ namespace DuoCurtain.Editor
             return roots;
         }
 
-        public static IReadOnlyList<string> GetCjkFontFileCandidates()
-        {
-            if (IsWindowsEditor)
-            {
-                return new[]
-                {
-                    "msyh.ttc",
-                    "msyhbd.ttc",
-                    "msyhl.ttc",
-                    "simhei.ttf",
-                    "simsun.ttc",
-                    "simsunb.ttf",
-                    "Arial Unicode.ttf"
-                };
-            }
-
-            if (IsMacEditor)
-            {
-                return new[]
-                {
-                    "Hiragino Sans GB.ttc",
-                    "STHeiti Medium.ttc",
-                    "PingFang.ttc",
-                    "Arial Unicode.ttf"
-                };
-            }
-
-            return new[] { "NotoSansCJK-Regular.ttc", "Arial Unicode.ttf" };
-        }
-
-        public static string FindFirstExistingSystemFontFile(IEnumerable<string> fileNames)
-        {
-            IReadOnlyList<string> searchRoots = GetSystemFontSearchRoots();
-            if (fileNames == null)
-                return null;
-
-            foreach (string fileName in fileNames)
-            {
-                if (string.IsNullOrWhiteSpace(fileName))
-                    continue;
-
-                for (int i = 0; i < searchRoots.Count; i++)
-                {
-                    string path = Path.Combine(searchRoots[i], fileName);
-                    if (File.Exists(path))
-                        return path;
-                }
-            }
-
-            return null;
-        }
-
-        public static string FindSystemCjkFontPath()
-        {
-            return FindFirstExistingSystemFontFile(GetCjkFontFileCandidates());
-        }
-
         public static string FindSystemFontByNamePattern(string pattern)
         {
             if (string.IsNullOrWhiteSpace(pattern))

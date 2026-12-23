@@ -1,5 +1,5 @@
 fileFormatVersion: 2
-guid: 7c4e9a2f1b8d4e6a9f0c3d5e7a1b2c4d
+guid: a24923ffd90744d558ba49c30d948e6e
 TrueTypeFontImporter:
   externalObjects: {}
   serializedVersion: 4
@@ -8,9 +8,8 @@ TrueTypeFontImporter:
   characterSpacing: 0
   characterPadding: 1
   includeFontData: 1
-  fontFaceIndex: 0
   fontNames:
-  - Hiragino Sans GB
+  - Noto Sans CJK SC
   fallbackFontReferences: []
   customCharacters: 
   fontRenderingMode: 0
