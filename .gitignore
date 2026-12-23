@@ -48,6 +48,25 @@ sysinfo.txt
 crashlytics-build.properties
 .ae2unitybridge/
 
+# Local build output is reproducible and should not be synchronized through Git.
+# Keep release binaries in GitHub Releases or an external artifact store instead.
+[Bb]uilds/
+[Ww]ebGL/
+*.xcodeproj/
+*.xcworkspace/
+*.ipa
+*.dmg
+
+# Unity-generated crash/build reports (source logs belong in a separate evidence folder).
+mono_crash*
+crash_dump*
+UnityCrashHandler*
+*.stacktrace
+FusionIntegrityPlayLog*.txt
+
+# Per-machine tool state; Unity regenerates this folder.
+.dotnet-home/
+
 # Rider / JetBrains
 Assets/Plugins/Editor/JetBrains*
 
@@ -58,15 +77,52 @@ Assets/StreamingAssets/aa/*
 
 # Cross-platform noise
 .DS_Store
-Thumbs.db
-Desktop.ini
+._*
+[Tt]humbs.db
+[Dd]esktop.ini
+[Ee]hthumbs.db
+$RECYCLE.BIN/
+System Volume Information/
+
+# iCloud Drive placeholders, conflict copies, and sync markers.
+*.icloud
+*.nosync
+*.download
+* (conflicted copy)*
+* (recovered copy)*
+*conflicted copy*
+*recovered copy*
+*.icloud~
+*.icloud.tmp
+*.tmp
+*.temp
+*~
+*.swp
+*.swo
+*.bak
+*.orig
+# Unity packages keep docs and samples in folders ending in "~"; *~ must not hide them.
+!Documentation~/
+!Samples~/
 
 # New Visual Studio solution format
 *.slnx
 
-# Tracked packaged builds
-!Builds/
-!Builds/**
-Builds/.BuildStaging/
-Builds/.BuildStaging/**
-Builds/**/.DS_Store
+# Build staging is covered by [Bb]uilds/ above. Keep this explicit rule for
+# case-sensitive filesystems and older checkouts.
+[Bb]uilds/.BuildStaging/
+
+# Renamed copies of the Unity cache, such as "Library 2".
+/[Ll]ibrary*/
+
+# Local output from AI tools (mockups, PDFs); not part of the game.
+/generated_images/
+/output/
+
+# com.unity.test-framework.performance writes these for every build and deletes
+# them afterwards. Numbered copies are leftovers too.
+/Assets/Resources/PerformanceTestRun*.json
+/Assets/Resources/PerformanceTestRun*.json.meta
+
+# Numbered duplicates of ShaderGraphSettings.asset.
+/ProjectSettings/ShaderGraphSettings [0-9]*.asset

@@ -48,7 +48,7 @@ namespace DuoCurtain.Editor
                 timer.Stop();
                 var files = PackageFiles(output);
                 var totalBytes = files.Sum(file => new FileInfo(file).Length);
-                File.WriteAllText(Path.Combine(output, "unity-build.provenance.json"), $"{{\n  \"editor\": \"{Application.unityVersion}\",\n  \"scenes\": [{string.Join(", ", scenes.Select(scene => \"\\\"\" + scene.Replace("\\", "/") + \"\\\"\"))}],\n  \"sizeBytes\": {totalBytes},\n  \"durationSeconds\": {timer.Elapsed.TotalSeconds:0.0},\n  \"compression\": \"Disabled\",\n  \"threads\": false,\n  \"wasm2023\": true\n}}\n");
+                File.WriteAllText(Path.Combine(output, "unity-build.provenance.json"), $"{{\n  \"editor\": \"{Application.unityVersion}\",\n  \"scenes\": [{string.Join(", ", scenes.Select(scene => "\"" + scene.Replace("\\", "/") + "\""))}],\n  \"sizeBytes\": {totalBytes},\n  \"durationSeconds\": {timer.Elapsed.TotalSeconds:0.0},\n  \"compression\": \"Disabled\",\n  \"threads\": false,\n  \"wasm2023\": true\n}}\n");
                 Debug.Log($"Duo Curtain WebGL release succeeded: {totalBytes / 1048576d:0.00} MB, {timer.Elapsed.TotalSeconds:0.0}s, scenes={scenes.Length}, files={string.Join(", ", files.Select(Path.GetFileName))}");
                 return output;
             }
