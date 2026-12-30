@@ -1,4 +1,4 @@
-* text=auto
+* text=auto eol=lf
 
 # Enforce LF for source and Unity YAML assets
 *.cs text eol=lf
@@ -39,3 +39,17 @@
 *.mov binary
 *.ttf binary
 *.otf binary
+
+# Windows scripts need their own.
+*.ps1 text eol=crlf
+
+# Never touched as text.
+*.ai binary
+*.ico binary
+*.icns binary
+*.br binary
+*.dll binary
+*.dylib binary
+*.wasm binary
+*.data binary
+*.unityweb binary

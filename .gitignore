@@ -70,3 +70,14 @@ Desktop.ini
 Builds/.BuildStaging/
 Builds/.BuildStaging/**
 Builds/**/.DS_Store
+
+# Made again by the tools, or by macOS and Windows themselves.
+._*
+xcuserdata/
+*.xcuserstate
+DerivedData/
+.build/
+__pycache__/
+*.pyc
+.venv/
+venv/
