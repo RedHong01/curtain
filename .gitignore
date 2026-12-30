@@ -126,3 +126,12 @@ System Volume Information/
 
 # Numbered duplicates of ShaderGraphSettings.asset.
 /ProjectSettings/ShaderGraphSettings [0-9]*.asset
+
+# Made again by the tools, or by macOS and Windows themselves.
+*.xcuserstate
+DerivedData/
+.build/
+__pycache__/
+*.pyc
+.venv/
+venv/

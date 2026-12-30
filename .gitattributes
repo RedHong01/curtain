@@ -1,4 +1,4 @@
-* text=auto
+* text=auto eol=lf
 .gitattributes text eol=lf
 .gitignore text eol=lf
 
@@ -42,3 +42,13 @@
 *.mov binary
 *.ttf binary
 *.otf binary
+
+# Windows scripts need their own.
+*.ps1 text eol=crlf
+
+# Never touched as text.
+*.ai binary
+*.icns binary
+*.dll binary
+*.data binary
+*.unityweb binary
